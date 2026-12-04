@@ -15,7 +15,8 @@ vector<string> num;
 bool sorter(string a, string b){
     if (a.size() == b.size()){
         for (int i = 0; i < a.size(); ++i){
-            if (a[i] < b[i]) return 1;
+            if (a[i] == b[i]) continue;
+            return a[i] < b[i];
         }
     }
     return a.size() < b.size();
