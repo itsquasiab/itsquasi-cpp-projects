@@ -26,6 +26,22 @@ void sieve(){
     }
 }
 
+ll discount(ll n){
+    ll res = 1;
+    for (int i = 0; pr[i] * pr[i] <= n; ++i){
+        if (n % pr[i] == 0){
+            ll e = 0;
+            while (n % pr[i] == 0){
+                n /= pr[i];
+                e++;
+            }
+            res *= (e + 1);
+        }
+    }
+    if (n > 1) res *= 2;
+    return res;
+}
+
 int main()
 {
     ios::sync_with_stdio(0), cin.tie(0);
@@ -34,10 +50,14 @@ int main()
         freopen(task ".inp", "r", stdin);
         freopen(task ".out", "w", stdout);
     }
+    sieve();
     int n;
     cin >> n;
-    for (int i = 1; i <= n; ++i){
-
+    for (ll i = 1; i <= 1000000; ++i){
+        if (discount(i) == n){
+            cout << i;
+            return 0;
+        }
     }
     return 0;
 }
