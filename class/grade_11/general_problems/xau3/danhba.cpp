@@ -22,17 +22,17 @@ int32_t main()
     }
     int n;
     cin >> n;
+    cin.ignore();
     while (n--){
         string s;
-        cin.ignore();
         getline(cin, s);
         string num = "";
         for (int i = 0; i < s.size(); ++i){
             if (isdigit(s[i])) num += s[i];
         }
         string phone_number;
-        cout << (num[0] == '8' && num[1] == '4') << "->";
-        if (num[0] == '8' && num[1] == '4'){
+        //cout << (num[0] == '8' && num[1] == '4') << "->";
+        if (num.size() >= 2 && num[0] == '8' && num[1] == '4'){
             phone_number = "0";
             for (int i = 2; i < num.size(); ++i){
                 phone_number += num[i];
@@ -46,7 +46,7 @@ int32_t main()
             distinct[phone_number] = 1;
         }
         else phone.push_back("SAI");
-        cout << phone_number << "\n";
+        //cout << phone_number << "\n";
     }
     for (auto i : phone) cout << i << "\n";
     cout << distinct.size();
